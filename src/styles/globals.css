@@ -1,0 +1,57 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: 'Inter', sans-serif;
+  --font-heading: 'Syne', sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+
+  --color-lilac-100: #EEEDFE;
+  --color-lilac-300: #AFA9EC;
+  --color-lilac-500: #a78bfa;
+  --color-lilac-700: #534AB7;
+  --color-lilac-900: #26215C;
+
+  --color-peach-100: #FAECE7;
+  --color-peach-300: #F0997B;
+  --color-peach-500: #fda4af;
+  --color-peach-700: #993C1D;
+}
+
+@layer base {
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Syne', sans-serif;
+  }
+}
+
+@layer components {
+  .skill-pill {
+    border: 0.5px solid;
+    border-radius: 4px;
+  }
+
+  .award-card {
+    border: 0.5px solid;
+    border-radius: 10px;
+  }
+
+  .cs-card {
+    border: 0.5px solid;
+    border-radius: 10px;
+  }
+}

@@ -9,24 +9,25 @@ export function Experience() {
   return (
     <section
       id="experience"
-      className={`px-7 py-16 ${isDark ? 'bg-[#0d0d12]' : 'bg-[#faf9f7]'}`}
+      className={`py-16 ${isDark ? 'bg-[#0d0d12]' : 'bg-[#faf9f7]'}`}
     >
-      <p
-        className={`text-xs tracking-widest mb-6 ${isDark ? 'text-white/30' : 'text-[#bbb]'}`}
-      >
-        Experience
-      </p>
-
-      <div>
-        {experience.map((item, index) => (
-          <ExperienceItem
-            key={index}
-            title={item.title}
-            company={item.company}
-            date={item.date}
-            description={item.description}
-          />
-        ))}
+      <div className="page-container px-4">
+        <p
+          className={`text-xs tracking-widest mb-6 ${isDark ? 'text-white/30' : 'text-[#bbb]'}`}
+        >
+          Experience
+        </p>
+        <div>
+          {experience.map((item, index) => (
+            <ExperienceItem
+              key={index}
+              title={item.title}
+              company={item.company}
+              date={item.date}
+              description={item.description}
+            />
+          ))}
+        </div>
       </div>
     </section>
   );

@@ -35,38 +35,39 @@ export function Contact() {
   return (
     <section
       id="contact"
-      className={`px-7 py-16 ${isDark ? 'bg-[#0d0d12]' : 'bg-[#faf9f7]'}`}
+      className={`py-16 ${isDark ? 'bg-[#0d0d12]' : 'bg-[#faf9f7]'}`}
     >
-      <p
-        className={`text-xs tracking-widest mb-2 ${isDark ? 'text-white/30' : 'text-[#bbb]'}`}
-      >
-        Contact
-      </p>
-      <p
-        className={`text-sm mb-8 max-w-md ${isDark ? 'text-white/40' : 'text-[#888]'}`}
-      >
-        Open to TPM roles, product consulting, and interesting collaborations.
-      </p>
-
-      <div className="flex flex-wrap gap-3">
-        {contactItems.map((item) => (
-          <button
-            key={item.label}
-            onClick={item.action}
-            className={`flex items-center gap-2 px-4 py-2.5 rounded-full border text-xs cursor-pointer transition-colors duration-200 ${
-              isDark
-                ? 'text-white/50 border-white/10 hover:border-violet-400 hover:text-violet-300'
-                : 'text-[#555] border-[#ddd] hover:border-violet-400 hover:text-violet-500'
-            }`}
-          >
-            <span
-              className={`text-xs font-semibold ${isDark ? 'text-white/25' : 'text-[#bbb]'}`}
+      <div className="page-container px-4">
+        <p
+          className={`text-xs tracking-widest mb-2 ${isDark ? 'text-white/30' : 'text-[#bbb]'}`}
+        >
+          Contact
+        </p>
+        <p
+          className={`text-sm mb-8 max-w-md ${isDark ? 'text-white/40' : 'text-[#888]'}`}
+        >
+          Open to TPM roles, product consulting, and interesting collaborations.
+        </p>
+        <div className="flex flex-wrap gap-3">
+          {contactItems.map((item) => (
+            <button
+              key={item.label}
+              onClick={item.action}
+              className={`flex items-center gap-2 px-4 py-2.5 rounded-full border text-xs cursor-pointer transition-colors duration-200 ${
+                isDark
+                  ? 'text-white/50 border-white/10 hover:border-violet-400 hover:text-violet-300'
+                  : 'text-[#555] border-[#ddd] hover:border-violet-400 hover:text-violet-500'
+              }`}
             >
-              {item.label}
-            </span>
-            {item.value}
-          </button>
-        ))}
+              <span
+                className={`text-xs font-semibold ${isDark ? 'text-white/25' : 'text-[#bbb]'}`}
+              >
+                {item.label}
+              </span>
+              {item.value}
+            </button>
+          ))}
+        </div>
       </div>
     </section>
   );

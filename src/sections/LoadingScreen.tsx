@@ -24,6 +24,7 @@ interface LoadingScreenProps {
 
 export function LoadingScreen({ onComplete }: LoadingScreenProps) {
   const { theme } = useTheme();
+  const isDark = theme === 'dark';
   const [msgIndex, setMsgIndex] = useState(0);
   const [progress, setProgress] = useState(0);
   const [visible, setVisible] = useState(true);
@@ -61,12 +62,12 @@ export function LoadingScreen({ onComplete }: LoadingScreenProps) {
 
   return (
     <div
-      className={`fixed inset-0 z-100 flex flex-col items-center justify-center transition-opacity duration-400 ${
-        visible ? 'opacity-100' : 'opacity-0'
-      } ${theme === 'dark' ? 'bg-[#0d0d12]' : 'bg-[#faf9f7]'}`}
+      className={`fixed inset-0 z-50 flex flex-col items-center justify-center transition-opacity duration-500 ${
+        visible ? 'opacity-100' : 'opacity-0 pointer-events-none'
+      } ${isDark ? 'bg-[#0d0d12]' : 'bg-[#faf9f7]'}`}
     >
-      {theme === 'dark' && (
-        <div className="absolute inset-0 overflow-hidden">
+      {isDark && (
+        <div className="absolute inset-0 overflow-hidden pointer-events-none">
           {stars.map((star) => (
             <div
               key={star.id}
@@ -85,23 +86,19 @@ export function LoadingScreen({ onComplete }: LoadingScreenProps) {
 
       <div className="relative z-10 flex flex-col items-center">
         <p
-          className={`text-2xl font-bold tracking-tight mb-1.5 ${
-            theme === 'dark' ? 'text-white' : 'text-[#1a1a1a]'
-          }`}
+          className={`text-2xl font-bold tracking-tight mb-1.5 ${isDark ? 'text-white' : 'text-[#1a1a1a]'}`}
         >
           Kosi.
         </p>
         <p
-          className={`text-xs tracking-widest mb-5 min-h-4.5 transition-opacity duration-200 ${
-            theme === 'dark' ? 'text-violet-300' : 'text-violet-500'
+          className={`text-xs tracking-widest mb-5 min-h-4 transition-opacity duration-200 ${
+            isDark ? 'text-violet-300' : 'text-violet-500'
           }`}
         >
           {messages[msgIndex]}
         </p>
         <div
-          className={`w-36 h-0.5 rounded-full overflow-hidden ${
-            theme === 'dark' ? 'bg-white/10' : 'bg-purple-100'
-          }`}
+          className={`w-36 h-0.5 rounded-full overflow-hidden ${isDark ? 'bg-white/10' : 'bg-purple-100'}`}
         >
           <div
             className="h-full rounded-full transition-all duration-100"

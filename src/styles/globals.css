@@ -28,30 +28,81 @@
     scroll-behavior: smooth;
   }
 
+  html.dark {
+    color-scheme: dark;
+  }
+
   body {
     font-family: 'Inter', sans-serif;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+    background-color: #faf9f7;
+    color: #1a1a1a;
+  }
+
+  html.dark body {
+    background-color: #0d0d12;
+    color: #ffffff;
   }
 
   h1, h2, h3, h4, h5, h6 {
     font-family: 'Syne', sans-serif;
   }
+
+  .page-container {
+    max-width: 900px;
+    margin: 0 auto;
+    width: 100%;
+  }
 }
 
 @layer components {
   .skill-pill {
-    border: 0.5px solid;
+    border: 0.5px solid #e5e5e5;
     border-radius: 4px;
+    color: #555;
+  }
+
+  html.dark .skill-pill {
+    border-color: rgba(255,255,255,0.1);
+    color: rgba(255,255,255,0.5);
   }
 
   .award-card {
-    border: 0.5px solid;
+    border: 0.5px solid #e5e5e5;
     border-radius: 10px;
+    background: #ffffff;
+  }
+
+  html.dark .award-card {
+    border-color: rgba(255,255,255,0.08);
+    background: rgba(255,255,255,0.03);
+  }
+
+  .award-title {
+    color: #1a1a1a;
+  }
+
+  html.dark .award-title {
+    color: rgba(255,255,255,0.85);
+  }
+
+  .award-desc {
+    color: #888;
+  }
+
+  html.dark .award-desc {
+    color: rgba(255,255,255,0.35);
   }
 
   .cs-card {
-    border: 0.5px solid;
+    border: 0.5px solid #e5e5e5;
     border-radius: 10px;
+    background: #ffffff;
+  }
+
+  html.dark .cs-card {
+    border-color: rgba(255,255,255,0.08);
+    background: rgba(255,255,255,0.03);
   }
 }
